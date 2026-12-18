@@ -260,6 +260,19 @@ header .logo:hover,header .logo:focus-visible{color:var(--gold)}
  .building main{height:calc(100svh - 45px)}
  .embedded .strip{padding:10px 0;row-gap:11px}
 }
+.lighting{position:absolute;right:2%;bottom:calc(56% + 12px);display:grid;gap:2px;padding:3px;background:#090f20e8;border:1px solid #ffffff2e;border-radius:24px;z-index:3}
+.lighting button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:46px;width:42px;font-size:11px;font-weight:500;line-height:1;color:#c6d2e6;border-radius:20px;touch-action:manipulation}
+.lighting button:focus-visible{outline-offset:1px}
+.lighting svg{height:17px;width:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.lighting button:hover{color:white;background:#ffffff10}
+.lighting button[aria-pressed=true]{color:var(--gold);background:#ffda9d1c}
+.building .lighting,.flying .lighting{display:none}
+@media(min-width:741px){body:not(.flying) .magnify{right:calc(2% + 3px)}}
+@media(max-width:740px){
+ .lighting{display:flex;bottom:calc(54% + 32px)}
+ .lighting button{height:34px;width:auto;padding:0 10px;flex-direction:row;font-size:12px;gap:5px}
+ .lighting svg{width:15px;height:15px}
+}
 </style>
 <header><button class=logo type=button aria-label="Horizon home" title="Back to the start" onclick="horizonHome()"><i aria-hidden="true"></i>HORIZON</button><div class=nav><button onclick="view(0)">Horizon</button><button onclick="view(1)">Whole Earth</button><button onclick="view(2)">North Pole</button></div><div class=tools><button class=soft onclick="reset()">Reset</button><button class=find onclick="browse()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>Search</button></div></header>
 <main><canvas id=sky></canvas><section id="assembly" hidden aria-label="How the ISS was built">
@@ -285,7 +298,12 @@ header .logo:hover,header .logo:focus-visible{color:var(--gold)}
 <p>Dates are launch dates in UTC. Installation often came days later. A partner may have supplied hardware, funding or crew. The launch site tells you where the rocket left Earth.</p>
 <p>Use “Include all launches” to start with this flight and play each later launch before its assembly scene. Turn it off to return to the shorter sequence.</p><p>The illustrated model shows the sequence of assembly. Sizes, placement, timing and approach paths are simplified. The Earth below it is a backdrop, not a historical position.</p>
 <p>Read NASA’s <a href="https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/" target="_blank" rel="noopener">assembly history</a>, <a href="https://www.nasa.gov/international-space-station/zarya-module/" target="_blank" rel="noopener">Zarya profile</a> and <a href="https://www.nasa.gov/international-space-station/integrated-truss-structure/" target="_blank" rel="noopener">guide to the backbone</a>. Launch times and pads come from Jonathan McDowell’s <a href="https://planet4589.org/space/gcat/" target="_blank" rel="noopener">GCAT</a> (CC BY).</p></dialog>
-<section id=flight hidden><article><div class=over></div><h2></h2><div class=site></div></article><section class=flightBar><div id=phase></div><div class=track><div id=progress></div></div><div class=flightButtons><button id=halt onclick="holdFlight()">Pause</button><button onclick="replayFlight()">↺ Replay</button><button onclick="endFlight()">Back to orbit ↗</button></div><div class=source></div></section></section><aside class=rail></aside><div class=magnify><button title="Zoom in" aria-label="Zoom in" onclick="scaleBy(1.45)">+</button><button id=meter title="Reset zoom" onclick="magnify(1)">1×</button><button title="Zoom out" aria-label="Zoom out" onclick="scaleBy(1/1.45)">−</button></div><div class=hero></div><button id=camera hidden onclick="trackToggle(this)">Release camera</button><div class=bar><div class="row controls"><span class=stamp></span><span class=hint>Drag to rotate · Scroll to zoom · Select a dot</span><div class=group><button id=play onclick="toggle()">Ⅱ Pause</button><button onclick="speed(1)">1×</button><button onclick="speed(30)">30×</button><button onclick="speed(120)">120×</button><button id=now onclick="goNow()">Now</button></div></div><div class=strip></div></div></main>
+<section id=flight hidden><article><div class=over></div><h2></h2><div class=site></div></article><section class=flightBar><div id=phase></div><div class=track><div id=progress></div></div><div class=flightButtons><button id=halt onclick="holdFlight()">Pause</button><button onclick="replayFlight()">↺ Replay</button><button onclick="endFlight()">Back to orbit ↗</button></div><div class=source></div></section></section><aside class=rail></aside><div class="lighting" role="group" aria-label="Earth lighting">
+ <button type="button" aria-pressed="false" title="Show the whole globe in daylight" data-light="day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.5v2.4M12 20.1v2.4M1.5 12h2.4M20.1 12h2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg>Day</button>
+ <button type="button" aria-pressed="false" title="See city lights across Earth at night" data-light="night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.7A9.4 9.4 0 0 1 9.3 3.1a9.25 9.25 0 1 0 11.6 11.6Z"/><path d="M17.5 3.7v5.6m-2.8-2.8h5.6"/></svg>Night</button>
+ <button type="button" aria-pressed="true" title="Show a mix of daylight and night lights" data-light="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.8"/><path fill="currentColor" stroke="none" d="M12 3.2a8.8 8.8 0 0 0 0 17.6Z"/></svg>Auto</button>
+</div>
+<div class=magnify><button title="Zoom in" aria-label="Zoom in" onclick="scaleBy(1.45)">+</button><button id=meter title="Reset zoom" onclick="magnify(1)">1×</button><button title="Zoom out" aria-label="Zoom out" onclick="scaleBy(1/1.45)">−</button></div><div class=hero></div><button id=camera hidden onclick="trackToggle(this)">Release camera</button><div class=bar><div class="row controls"><span class=stamp></span><span class=hint>Drag to rotate · Scroll to zoom · Select a dot</span><div class=group><button id=play onclick="toggle()">Ⅱ Pause</button><button onclick="speed(1)">1×</button><button onclick="speed(30)">30×</button><button onclick="speed(120)">120×</button><button id=now onclick="goNow()">Now</button></div></div><div class=strip></div></div></main>
 <footer><button onclick="document.getElementById('info').showModal()">Data &amp; accuracy ↗</button><span id=coverage></span><span>17 Dec 2026 &nbsp; · &nbsp; CelesTrak + GCAT</span></footer>
 <dialog id=theater><div class=row><div class=over id=kind></div><button class=close aria-label="Close preview" onclick="dismiss()">×</button></div><h2 id=movieTitle></h2><p id=subtitle></p><canvas id=movie></canvas><div id=caption></div><div class="row sceneControls"><button id=freeze onclick="freezeScene()">Pause</button><button id=again onclick="restart()">Replay</button><button class=find onclick="dismiss()">Back to orbit</button></div><div id=record></div><small id=disclaimer></small></dialog><dialog id=picker><div class=row><h2>Explore orbits</h2><button class=close onclick="document.getElementById('picker').close()" aria-label="Close">×</button></div><input aria-label="Search the catalog" id=query type=search placeholder="Search a name, country, organization or catalog number" autocomplete=off><div class=directory><div id=tabs></div><select aria-label="Browse by" id=mobileTabs onchange="tabTo(Number(this.value))"></select><div id=results></div></div></dialog>
 <dialog id=info><div class=row><h2>Behind the view</h2><button class=close aria-label="Close" onclick="document.getElementById('info').close()">×</button></div>
@@ -293,7 +311,7 @@ header .logo:hover,header .logo:focus-visible{color:var(--gold)}
 <p>Position estimates use <a href="https://celestrak.org/NORAD/elements/">orbital elements</a> from the active, geostationary protected zone, decaying and three breakup lists, plus additional satellite, station and rocket name searches. This covers only part of the catalog, especially for inactive satellites. Large groups use a sample. Hidden or distant points can be behind Earth or outside the frame.</p>
 <p>Satellite.js uses SGP4 to estimate Earth-relative locations. The display interpolates between estimates, enlarges dots and compresses heights. The clock starts accelerated. Now uses your device time within 24 hours of the snapshot. Outside that window only replay is available. This offline file does not refresh or receive live telemetry. Orbits change and older estimates can drift.</p>
 <p>Countries and agencies follow <a href="https://celestrak.org/satcat/sources.php">catalog attribution</a>. Mission and listed owner fields adapted from Jonathan McDowell’s <a href="https://planet4589.org/space/gcat/">GCAT</a>, CC BY. Owner records may be historical. Search groups can overlap. A launch provider is not necessarily the owner. ISS and Tiangong use their core reference records. Breakup groups use catalog names.</p>
-<p>Earth imagery combines <a href="https://svs.gsfc.nasa.gov/3615/">NASA’s Blue Marble with clouds</a> (Greg Shirah, NASA SVS, Reto Stöckli and NOAA CPC) with <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">NASA Black Marble night lights</a> from 2016. The clouds and lights are historical. Sunlight is illustrative. Locations are unsuitable for navigation.</p><details><summary>Satellite.js license</summary><pre>MIT License
+<p>Earth imagery combines <a href="https://svs.gsfc.nasa.gov/3615/">NASA’s Blue Marble with clouds</a> (Greg Shirah, NASA SVS, Reto Stöckli and NOAA CPC) with <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">NASA Black Marble night lights</a> from 2016. The clouds and lights are historical. Choose Night above the zoom buttons to see city lights, Day for daylight, or Auto to see both. Lighting is illustrative and independent of the replay clock. Locations are unsuitable for navigation.</p><details><summary>Satellite.js license</summary><pre>MIT License
 
 Copyright (C) 2013 Shashwat Kandadai, UCSC Jack Baskin School of Engineering
 
@@ -444,7 +462,30 @@ function render(){
 }
 function trackToggle(btn){tracking=!tracking;if(tracking&&mode===2)view(1);btn.textContent=tracking?'Release camera':'Follow object'}
 function view(i){magnify(1);mode=i;document.body.classList.toggle('wide',!!i);$$('.nav button').forEach((b,j)=>b.classList.toggle('on',i===j));goalLat=[-.72,.18,Math.PI/2][i];tracking=!!focus?.g&&i!==2}
-function reset(){goalLon=-.25;paused=matchMedia("(prefers-reduced-motion: reduce)").matches;view(0);speedVal=30;nowMode=false;sim=base;select(all)}
+// Independent of the replay clock. Interruption starts from the current blend.
+const lighting={mode:'auto',day:0,night:0,fromDay:0,fromNight:0,started:0,duration:0};
+function updateLighting(t){
+ const l=lighting;
+ if(!l.duration)return;
+ const u=Math.min(1,Math.max(0,(t-l.started)/l.duration)),p=u*u*(3-2*u);
+ l.day=l.fromDay*(1-p)+(l.mode==='day'?p:0);
+ l.night=l.fromNight*(1-p)+(l.mode==='night'?p:0);
+ if(u===1)l.duration=0;
+ if(assembly)assembly.bg=null;
+}
+function setLighting(mode){
+ const l=lighting;
+ if(mode===l.mode)return;
+ const now=performance.now();
+ updateLighting(now);
+ l.fromDay=l.day;l.fromNight=l.night;l.mode=mode;l.started=now;
+ l.duration=matchMedia('(prefers-reduced-motion: reduce)').matches?1:760;
+ if(l.duration===1)updateLighting(now+1);
+ for(const b of $$('.lighting button'))b.setAttribute('aria-pressed',String(b.dataset.light===mode));
+}
+for(const b of $$('.lighting button'))b.addEventListener('click',()=>setLighting(b.dataset.light));
+
+function reset(){setLighting('auto');goalLon=-.25;paused=matchMedia("(prefers-reduced-motion: reduce)").matches;view(0);speedVal=30;nowMode=false;sim=base;select(all)}
 function speed(n){speedVal=n;paused=false;nowMode=false;updateTools()}
 function toggle(){paused=!paused;nowMode=false;updateTools()}
 function goNow(){if(Math.abs(Date.now()-base)>day){sim=base;cache=[];paused=false;nowMode=false;updateTools();return}paused=false;nowMode=true;speedVal=1;sim=Date.now();cache=[];updateTools()}
@@ -481,6 +522,7 @@ function startEarthGPU(){
  uniform vec4 rect;
  uniform vec4 pose;
  uniform float pixelRadius;
+ uniform vec2 lightMix;
  out vec4 result;
  void main(){
   vec2 xy=rect.xy+gl_FragCoord.xy*rect.zw;
@@ -497,9 +539,9 @@ function startEarthGPU(){
   vec3 land=textureGrad(colorMap,uv,dx*.77,dy*.77).rgb;
   float lights=textureGrad(lightMap,uv,dx*.76,dy*.76).r;
   float light=dot(v,vec3(-.72,.56,-.29))+.23;
-  float day=smoothstep(-.16,.34,light);
+  float day=lightMix.x+(1.-lightMix.x-lightMix.y)*smoothstep(-.16,.34,light);
   float sun=sqrt(max(0.,light));
-  vec3 daylight=land*(.55+.51*sun);
+  vec3 daylight=land*mix(.55+.51*sun,.73+.23*z,lightMix.x);
   float sea=smoothstep(.04,.27,land.b-land.r);
   daylight*=mix(vec3(1.05,1.035,1.03),vec3(.42,.60,.85),sea);
   float spec=pow(max(0.,dot(v,normalize(vec3(-.49,.48,.82)))),48.);
@@ -507,6 +549,10 @@ function startEarthGPU(){
   vec3 dark=vec3(.011,.022,.059)+land*vec3(.09,.115,.155);
   float lum=max(0.,lights-.009);
   dark+=vec3(1.,.68,.31)*min(1.18,pow(lum,.72)*2.25)+vec3(.05,.13,.27)*smoothstep(.32,.86,lights);
+  if(lightMix.y>0.){
+   float halo=textureGrad(lightMap,uv,dx*4.,dy*4.).r;
+   dark+=lightMix.y*(vec3(.012,.024,.047)+vec3(1.,.56,.19)*(.68*max(0.,halo-.007)+.43*sqrt(lum)));
+  }
   vec3 col=mix(dark,daylight,day);
   float air=pow(1.-z,3.6);
   col+=vec3(.135,.36,.78)*air*(.64+.36*day);
@@ -516,7 +562,7 @@ function startEarthGPU(){
  gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
  gl.useProgram(program);
  const location=k=>gl.getUniformLocation(program,k);
- const rect=location('rect'),pose=location('pose'),radius=location('pixelRadius');
+ const rect=location('rect'),pose=location('pose'),radius=location('pixelRadius'),lightMix=location('lightMix');
  const textures=[gl.createTexture(),gl.createTexture()];
  function upload(i,img){
   gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,textures[i]);
@@ -541,6 +587,7 @@ function startEarthGPU(){
   gl.uniform4f(rect,(x-cx)/R,(cy-y-h)/R,w/sw/R,h/sh/R);
   gl.uniform4f(pose,Math.sin(lat),Math.cos(lat),lon,0);
   gl.uniform1f(radius,R*density);
+  gl.uniform2f(lightMix,lighting.day,lighting.night);
   gl.drawArrays(gl.TRIANGLES,0,3)
  }
  return {surface,upload,render,hd}
@@ -583,7 +630,7 @@ function paint(cx,cy,R){
  circle(cx,cy,R*1.132,glow);
  if(!night)return;
  const moving=drag||mag!==targetMag||Math.abs(zoom-(mode?1:0))>.003||Math.abs(wrap(goalLon-lon))>.004||Math.abs(goalLat-lat)>.004||tracking||flightScene;
- const key=[earthWidth,Math.round(lon*4000),Math.round(lat*4000),x0,y0,w,h,Math.round(cx*3),Math.round(cy*3),Math.round(R*3),moving?'m':'s'].join();
+ const key=[earthWidth,Math.round(1024*lighting.day),Math.round(1024*lighting.night),Math.round(lon*4000),Math.round(lat*4000),x0,y0,w,h,Math.round(cx*3),Math.round(cy*3),Math.round(R*3),moving?'m':'s'].join();
  if(key!==paintKey){
   if(planetGPU)planetGPU.render(x0,y0,w,h,cx,cy,R,moving);
   else rasterEarth(x0,y0,w,h,cx,cy,R,moving);
@@ -595,18 +642,18 @@ function rasterEarth(x0,y0,w,h,cx,cy,R,moving){
  const density=Math.min(moving?1:Math.min(2,devicePixelRatio),(moving?680:2050)/w,(moving?540:1450)/h);
  tex.width=Math.ceil(w*density);tex.height=Math.ceil(h*density);
  const pixels=tc.createImageData(tex.width,tex.height),out=pixels.data,sl=Math.sin(lat),cl=Math.cos(lat);
- const width=earthWidth,half=width/2;
+ const width=earthWidth,half=width/2,day=lighting.day,dusk=lighting.night,auto=1-day-dusk;
  for(let j=0;j<tex.height;j++){
   const y=(cy-y0-(j+.5)*h/tex.height)/R;
   for(let i=0;i<tex.width;i++){
    const x=(x0+(i+.5)*w/tex.width-cx)/R,z2=1-x*x-y*y;if(z2<=0)continue;
    const z=Math.sqrt(z2),a=Math.atan2(x,z*cl-y*sl)+lon,b=Math.asin(Math.min(1,Math.max(-1,y*cl+z*sl)));
    const u=(Math.floor(half+a*width/tau)&(width-1)),v=Math.max(0,Math.min(half-1,Math.floor(half*.5-b*width/tau))),l=(v*width+u)*4,k=(j*tex.width+i)*4;
-   const d=.23-.72*x+.56*y-.29*z,t=Math.max(0,Math.min(1,(d+.16)*2)),lit=t*t*(3-2*t),s=.105+(.45+.51*Math.sqrt(Math.max(0,d)))*lit;
-   const water=Math.max(0,Math.min(1,(dayMap[l+2]-dayMap[l]-10)/58)),f=(1-z)**4,light=Math.min(282,Math.max(0,night[l]-2)*3.2)*(1-lit);
-   out[k]=4+light+dayMap[l]*s*(1-.57*water)+f*61;
-   out[k+1]=7+light*.72+dayMap[l+1]*s*(1-.4*water)+f*114;
-   out[k+2]=15+light*.41+dayMap[l+2]*s*(1-.15*water)+f*212;
+   const d=.23-.72*x+.56*y-.29*z,t=Math.max(0,Math.min(1,(d+.16)*2)),lit=auto*t*t*(3-2*t)+day,s=.105+(.45+.51*Math.sqrt(Math.max(0,d)))*(lit-day)+day*(.625+.23*z);
+   const water=Math.max(0,Math.min(1,(dayMap[l+2]-dayMap[l]-10)/58)),f=(1-z)**4,light=Math.min(282,Math.max(0,night[l]-2)*(3.2+dusk*2.7))*(1-lit);
+   out[k]=4+3*dusk+light+dayMap[l]*s*(1-.57*water)+f*61;
+   out[k+1]=7+6*dusk+light*.72+dayMap[l+1]*s*(1-.4*water)+f*114;
+   out[k+2]=15+12*dusk+light*.41+dayMap[l+2]*s*(1-.15*water)+f*212;
    out[k+3]=Math.min(255,255*(z2*R*density*.5+.5))
   }
  }
@@ -627,7 +674,7 @@ function framePos(){
 function coord(a,k){return (Math.abs(a)/rad).toFixed(1)+'° '+(a<0?k[0]:k[1])}
 let seed=362;function rand(){return (seed=seed*16807%2147483647)/2147483647}
 const stars=Array.from({length:500},()=>[rand(),rand(),rand()]);
-function frame(t){if(!assembly&&!flightScene&&paused&&last&&t-last<48){requestAnimationFrame(frame);return}
+function frame(t){updateLighting(t);if(!lighting.duration&&!assembly&&!flightScene&&paused&&last&&t-last<48){requestAnimationFrame(frame);return}
  let dt=last?Math.min(.12,(t-last)/1000):0;last=t;
  if(assembly&&!flightScene){assemblyFrame(dt);requestAnimationFrame(frame);return}if(flightScene){launchFrame(dt);requestAnimationFrame(frame);return}if(!paused&&!$('#theater').open)sim=nowMode?Date.now():sim+dt*1000*speedVal;if(Math.abs(sim-base)>day){sim=base;nowMode=false;updateTools()}
  let date=new Date(sim),utc=date.toISOString();$('.stamp').textContent=(nowMode?'Estimate':'Replay')+' · '+utc.slice(8,10)+' Dec '+utc.slice(11,19)+' UTC';

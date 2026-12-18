@@ -4,6 +4,8 @@
 
 Rotate Earth, follow a satellite, or explore how the International Space Station came together across 42 selected flights. Choose a country, network or object type to see its catalog and the subset with position estimates.
 
+Choose **Night** above the zoom buttons to see city lights, **Day** for daylight, or **Auto** for both. Your lighting choice stays with you as you switch views.
+
 Horizon replays a December 17, 2026 catalog snapshot. Positions are estimates. The globe samples dense groups and compresses heights for readability. Launch paths, spacecraft models and assembly transitions are illustrations.
 
 ## Sources
