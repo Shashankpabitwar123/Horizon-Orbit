@@ -219,8 +219,25 @@ body.inspecting:not(.wide) .hero.single:before{background:radial-gradient(ellips
 .flopts label{gap:7px;font-size:13px;color:#c7d3e6;cursor:pointer}.flopts input{accent-color:#ffda9d;margin:0;width:15px;height:15px}
 @media(max-width:1100px){#watchStep{font-size:13px;padding:8px 12px}.flopts{gap:8px 11px}.flopts label{font-size:12px}}
 @media(max-width:365px){#watchStep{padding:7px 8px;font-size:12px}.flopts{gap:6px}.flopts label{font-size:11px;gap:5px}.inspecting .hero.single .quick:has([onclick="startAssembly()"]) button{font-size:11.5px;padding-inline:6px}}
+header .logo{justify-self:start;min-height:42px;cursor:pointer;touch-action:manipulation;outline-offset:5px}
+header .logo:hover,header .logo:focus-visible{color:var(--gold)}
+.flying header .logo{pointer-events:auto}
+.embedded body:not(.inspecting) .bar{bottom:max(1.5%,var(--panel-inset,0px))}
+.embedded .strip strong{font-weight:600}
+@media(min-width:741px){
+ .embedded body:not(.inspecting) .hero:not(.single){top:4%}
+ .embedded .wide .hero:not(.single){top:10%}
+ .embedded .strip{padding:10px 0}
+ .embedded .strip strong{margin-top:4px}
+}
+@media(max-width:740px){
+ .building header{display:flex;height:45px}
+ .building header .logo{min-height:40px}
+ .building main{height:calc(100svh - 45px)}
+ .embedded .strip{padding:10px 0;row-gap:11px}
+}
 </style>
-<header><div class=logo><i></i>HORIZON</div><div class=nav><button onclick="view(0)">Horizon</button><button onclick="view(1)">Whole Earth</button><button onclick="view(2)">North Pole</button></div><div class=tools><button class=soft onclick="reset()">Reset</button><button class=find onclick="browse()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>Search</button></div></header>
+<header><button class=logo type=button aria-label="Horizon home" title="Back to the start" onclick="horizonHome()"><i aria-hidden="true"></i>HORIZON</button><div class=nav><button onclick="view(0)">Horizon</button><button onclick="view(1)">Whole Earth</button><button onclick="view(2)">North Pole</button></div><div class=tools><button class=soft onclick="reset()">Reset</button><button class=find onclick="browse()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>Search</button></div></header>
 <main><canvas id=sky></canvas><section id="assembly" hidden aria-label="How the ISS was built">
  <div class="storyTop"><button onclick="closeAssembly()">← Back to ISS</button><span>How the ISS was built</span><button onclick="storySources()">Sources ↗</button></div>
  <article>
@@ -457,8 +474,11 @@ function frame(t){if(!assembly&&!flightScene&&paused&&last&&t-last<48){requestAn
  if(Math.abs(sim-pathAt)>25000||!path.length){pathAt=sim;path=Array.from({length:125},(_,i)=>pos(focus,sim+(i-62)*Math.min((focus.p||96)*60000/124,240000))).filter(Boolean)}
  }else if(focus?.g){$('#metrics').textContent='Position unavailable at this time.';path=[]}
  lon+=wrap(goalLon-lon)*k;lat+=(goalLat-lat)*k;
- let R0=Math.max(W*.62,H*.79)*mag,R1=(small?Math.min(W*.31,H*.16):Math.min(W*.185,H*.294))*mag,R=R0*(1-zoom)+R1*zoom;
- let off=variant&&!small?.18:0;let cx=W*(.5+off+(small?0:.18-off)*zoom),cy=(H*(small?(focus?.66:.55):variant?.49:.55)+R0)*(1-zoom)+H*(small?(focus?.557:.515):.41)*zoom;
+ sceneInset+=((focus?0:panelInset)-sceneInset)*k;
+ if(Math.abs(sceneInset-(focus?0:panelInset))<.1)sceneInset=focus?0:panelInset;
+ const sceneH=H-sceneInset;
+ let R0=Math.max(W*.62,H*.79)*mag,R1=(small?Math.min(W*.31,sceneH*.16):Math.min(W*.185,sceneH*.294))*mag,R=R0*(1-zoom)+R1*zoom;
+ let off=variant&&!small?.18:0;let cx=W*(.5+off+(small?0:.18-off)*zoom),cy=(sceneH*(small?(focus?.66:.55):variant?.49:.55)+R0)*(1-zoom)+sceneH*(small?(focus?.557:.515):.41)*zoom;
  let sl=Math.sin(lat),cl=Math.cos(lat),so=Math.sin(lon),co=Math.cos(lon);
  function project(x,y,z){let a=co*x+so*y,X=-so*x+co*y,Y=z*cl-a*sl,Z=z*sl+a*cl;if(Z<0&&X*X+Y*Y<1)return null;return [cx+X*R,cy-Y*R,Z]}
  ctx.clearRect(0,0,W,H);for(let s of stars)circle(s[0]*W,s[1]*H,s[2]*.88,'#b7d5ff76');
@@ -474,7 +494,7 @@ function frame(t){if(!assembly&&!flightScene&&paused&&last&&t-last<48){requestAn
  circle(X,Y,size*.72,col);screenDots.push([X,Y,d])
  }
  ctx.globalAlpha=1;
- if(zoom<1&&(!variant||small)){let mask=ctx.createLinearGradient(0,0,0,H);mask.addColorStop(0,'#060913');mask.addColorStop(small?.27:.31,'#060913ee');mask.addColorStop(small?.44:.48,'#06091300');ctx.fillStyle=mask;ctx.globalAlpha=1-zoom;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}
+ if(zoom<1&&(!variant||small)){let mask=ctx.createLinearGradient(0,0,0,sceneH);mask.addColorStop(0,'#060913');mask.addColorStop(small?.27:.31,'#060913ee');mask.addColorStop(small?.44:.48,'#06091300');ctx.fillStyle=mask;ctx.globalAlpha=1-zoom;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}
  requestAnimationFrame(frame)
 }
 sky.onpointerdown=e=>{touch.set(e.pointerId,[e.clientX,e.clientY]);sky.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,lon,lat]};
@@ -602,14 +622,14 @@ function beginFlight(chapter=null){
  $('#flight .source').textContent='Illustrated ascent · GCAT and Natural Earth'+(d.k===1?' · Fragment formed later':'');
  $('#halt').textContent='Ⅱ Pause';
  $('#coverage').textContent=[f[3],f[4],coord(north*rad,'SN')+', '+coord(east*rad,'WE')].filter(v=>v&&v!=='-').join('  ·  ');
- for(let n of $$('header,.bar,.hero,.rail'))n.inert=true;
+ for(let n of $$('header .tools,header .nav,.bar,.hero,.rail'))n.inert=true;
  $('#halt').focus({preventScroll:true});
 }
 function endFlight(){
  if(!flightScene)return;
  let a=flightScene;flightScene=null;if(assembly){resumeAssembly();return}paintKey='';if(a.time>=23.45&&a.orbit){path=a.orbit;pathAt=sim}
  $('#flight').hidden=true;document.body.classList.remove('flying');size();
- for(let n of $$('header,.bar,.hero,.rail'))n.inert=false;
+ for(let n of $$('header .tools,header .nav,.bar,.hero,.rail'))n.inert=false;
  paused=a.resume;view(1);goalLon=lon;goalLat=a.d.g?lat:.18;tracking=!!focus.g;if(!a.orbit)pathAt=0;render()
 }
 function holdFlight(){if(!flightScene)return;flightScene.hold=!flightScene.hold;$('#halt').textContent=flightScene.hold?'▶ Play':'Ⅱ Pause'}
@@ -798,7 +818,7 @@ function startAssembly(){
 }
 function resumeAssembly(initial=false){
  $('#flight').hidden=true;document.body.classList.remove('flying');document.body.classList.add('building');
- for(const n of $$('header,.bar,.hero,.rail'))n.inert=false;
+ for(const n of $$('header .tools,header .nav,.bar,.hero,.rail'))n.inert=false;
  $('#assembly').hidden=false;$('.flightButtons button:last-child').textContent='Back to orbit ↗';
  if(!initial){assembly.time=0;if(!assembly.playing)assembly.time=5.8}
  $('#storySpeed').textContent=assembly.rate+'× speed';
@@ -1051,5 +1071,42 @@ function stationScene(c,s,cx,cy,w,h){
  c.restore()
 }
 
-onresize=size;version(0);requestAnimationFrame(frame)
+// Exit the launch before the assembly, since a chapter can own a launch.
+function horizonHome(){
+ if(flightScene)endFlight();
+ if(assembly)closeAssembly();
+ reset();
+ window.scrollTo(0,0);
+ $('.logo').focus({preventScroll:true});
+}
+
+// Tableau gives this frame a fixed height even when its own header clips it.
+// Observe the canvas from the outer viewport. Keep the controls still as a
+// reader scrolls down, and leave a safe inset when clipping isn't reported.
+let panelInset=0, sceneInset=0;
+function fitPanel(visibleBottom){
+ const compact=innerWidth<=740;
+ const bottom=sky.getBoundingClientRect().bottom;
+ const minimum=compact?655:600;
+ const fallback=compact?Math.min(130,Math.max(0,bottom-790)):Math.min(88,Math.max(0,bottom-690));
+ panelInset=Math.ceil(Math.min(Math.max(0,bottom-minimum),Math.max(fallback, bottom-visibleBottom+22)));
+ document.documentElement.style.setProperty('--panel-inset',panelInset+'px');
+}
+function watchPanel(){
+ if(window===window.top)return;
+ document.documentElement.classList.add('embedded');
+ const measure=()=>fitPanel(innerHeight);
+ measure();
+ window.addEventListener('resize',measure);
+ if(!('IntersectionObserver' in window))return;
+ const observer=new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting||entry.intersectionRect.height<410||assembly||flightScene)return;
+  const end=entry.intersectionRect.bottom;
+  if(end<entry.boundingClientRect.bottom-1 && end<innerHeight-panelInset+24)
+   fitPanel(end);
+ },{threshold:Array.from({length:101},(_,n)=>n/100)});
+ observer.observe(sky);
+}
+
+onresize=size;version(0);watchPanel();requestAnimationFrame(frame)
 </script></html>
